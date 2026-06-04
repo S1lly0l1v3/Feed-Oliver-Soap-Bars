@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soap Clicker</title>
+
+<style>
+body{
+    background:#1f1f1f;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    font-size:48px;
+}
+
+#soapCount{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+#soapImage{
+    width:350px;
+    max-width:80vw;
+    cursor:pointer;
+    transition:transform .08s;
+}
+
+#soapImage:active{
+    transform:scale(.95);
+}
+
+.shop{
+    margin-top:30px;
+}
+
+button{
+    padding:12px 24px;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Soap Clicker</h1>
+
+<div id="soapCount">Soap Bars: 0</div>
+
+<img id="soapImage" src="soap.png" alt="Soap">
+
+<div class="shop">
+    <h2>Upgrades</h2>
+    <button id="buyAuto">
+        Buy Auto Clicker (50 Soap)
+    </button>
+
+    <p>Auto Clickers: <span id="autoCount">0</span></p>
+</div>
+
+<audio id="clickSound" src="sound.m4a"></audio>
+
+<script>
+let soap = 0;
+let autoClickers = 0;
+
+const soapCount = document.getElementById("soapCount");
+const autoCount = document.getElementById("autoCount");
+const soapImage = document.getElementById("soapImage");
+const clickSound = document.getElementById("clickSound");
+
+function updateDisplay(){
+    soapCount.textContent =
+        "Soap Bars: " + Math.floor(soap);
+    autoCount.textContent = autoClickers;
+}
+
+soapImage.addEventListener("click", () => {
+
+    soap++;
+
+    clickSound.currentTime = 0;
+    clickSound.play();
+
+    updateDisplay();
+});
+
+document.getElementById("buyAuto").addEventListener("click", () => {
+
+    if(soap >= 50){
+        soap -= 50;
+        autoClickers++;
+        updateDisplay();
+    }
+});
+
+setInterval(() => {
+    soap += autoClickers;
+    updateDisplay();
+}, 1000);
+
+updateDisplay();
+</script>
+
+</body>
+</html>
